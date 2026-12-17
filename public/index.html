@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Jean Pierre | Fansite Oficial del Imitador de Alex Turner en Yo Soy</title>
+  <meta name="description" content="Fansite oficial de Jean Pierre, imitador de Alex Turner de Arctic Monkeys en Yo Soy. Aprende cómo votar cada noche en la app Latina, únete a la comunidad y deja tu comentario.">
+  <meta name="theme-color" content="#05070A">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070A'/%3E%3Cpath d='M4 32H14L18 16L22 48L26 12L30 52L34 26L38 38L42 12L46 52L50 18L54 32H60' fill='none' stroke='%2338BDF8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sleek Celeste Reading Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Desktop Top Header (on mobile, nav moves cleanly to bottom app dock) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#inicio" class="brand-mark" aria-label="Jean Pierre Inicio">
+        <span class="brand-name">JEAN PIERRE</span>
+        <svg class="brand-wave" viewBox="0 0 72 18" fill="none" aria-hidden="true">
+          <path class="brand-wave-path" d="M1 9H13L16.5 3.5L20 14.5L23.5 2L27 16L30.5 6.5L34 11.5L37.5 9L41 6.5L44.5 16L48 2L51.5 14.5L55 3.5L58.5 9H71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#como-votar" class="nav-link" data-nav="como-votar">Cómo votar</a>
+        <a href="#comunidad" class="nav-link" data-nav="comunidad">Comunidad</a>
+        <a href="#comentarios" class="nav-link" data-nav="comentarios">Comentarios</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Full-bleed concert stage takeover -->
+    <section class="hero dark-stage" id="inicio" aria-labelledby="heroTitle">
+      <div class="stage-spotlight" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <div class="hero-media" id="heroMedia" aria-hidden="true">
+        <img
+          src="assets/hero-stage.jpg"
+          alt="Jean Pierre interpretando a Alex Turner de Arctic Monkeys en el escenario de Yo Soy"
+          class="hero-photo"
+          width="1408"
+          height="768"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <div class="hero-vignette"></div>
+        <div class="hero-beam"></div>
+      </div>
+
+      <canvas id="heroWaveCanvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <div class="hero-title-mask">
+          <h1 class="hero-title" id="heroTitle">Jean Pierre</h1>
+        </div>
+        <p class="hero-subtitle">
+          Imitador de Alex Turner de Arctic Monkeys en Yo Soy. Apoyemos juntos a nuestro Alex Turner peruano.
+        </p>
+
+        <div class="hero-action">
+          <a href="#como-votar" class="btn-primary magnetic-target">
+            <span>Cómo votar hoy</span>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="vinyl-pulse-btn"
+            id="vinylPulseBtn"
+            aria-label="Pulsar onda acústica estilo AM"
+            title="Pulsa la onda estilo AM"
+          >
+            <span class="vinyl-disc" aria-hidden="true">
+              <span class="vinyl-grooves"></span>
+              <span class="vinyl-center"></span>
+            </span>
+            <span class="vinyl-label">Onda AM · 505</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 1: COMO VOTAR (Con simulador fiel a la App Latina) -->
+    <section class="section-vote" id="como-votar" aria-labelledby="voteHeading">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <h2 class="section-heading" id="voteHeading">Cómo votar por Jean Pierre</h2>
+          <p class="section-desc">
+            Tu voto en la app Latina es gratuito durante el programa Yo Soy, de 9:00 PM - 10:45 PM.
+            <span class="lima-status" id="limaStatus">Calculando hora actual en Perú...</span>
+          </p>
+        </div>
+
+        <div class="vote-workbench">
+          <div class="steps-rail-wrap" data-reveal>
+            <div class="steps-rail" aria-hidden="true">
+              <div class="steps-rail-fill" id="stepsRailFill"></div>
+            </div>
+
+            <ol class="vote-steps" id="voteSteps" aria-label="Pasos para votar en la app Latina">
+              <li class="vote-step is-active" data-step="1" tabindex="0" role="button" aria-pressed="true">
+                <span class="step-index" aria-hidden="true">1</span>
+                <div class="step-copy">
+                  <h3 class="step-title">Descarga la app Latina</h3>
+                  <p class="step-text">Instala la aplicación oficial de Latina en tu celular desde Google Play o App Store.</p>
+                </div>
+              </li>
+
+              <li class="vote-step" data-step="2" tabindex="0" role="button" aria-pressed="false">
+                <span class="step-index" aria-hidden="true">2</span>
+                <div class="step-copy">
+                  <h3 class="step-title">Ingresa a tu cuenta o regístrate</h3>
+                  <p class="step-text">Accede con tu usuario habitual o crea una cuenta gratis con un correo vigente.</p>
+                </div>
+              </li>
+
+              <li class="vote-step" data-step="3" tabindex="0" role="button" aria-pressed="false">
+                <span class="step-index" aria-hidden="true">3</span>
+                <div class="step-copy">
+                  <h3 class="step-title">Presiona Participa durante Yo Soy</h3>
+                  <p class="step-text">Entre las 9:00 PM - 10:45 PM toca la estrella de Participa en la barra inferior de la app.</p>
+                </div>
+              </li>
+
+              <li class="vote-step" data-step="4" tabindex="0" role="button" aria-pressed="false">
+                <span class="step-index" aria-hidden="true">4</span>
+                <div class="step-copy">
+                  <h3 class="step-title">Busca a Alex Turner y envía tu voto</h3>
+                  <p class="step-text">Encuentra a Jean Pierre como Alex Turner en la lista de participantes y confirma tu voto.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Realistic Latina App Smartphone Simulator -->
+          <div class="phone-stage" data-reveal data-reveal-delay="100" aria-label="Simulador interactivo fiel a la app Latina">
+            <div class="phone-chassis tilt-target" id="phoneFrame">
+              <!-- Realistic Phone Status Bar + Dynamic Island -->
+              <div class="phone-statusbar" aria-hidden="true">
+                <span class="status-time" id="phoneClock">9:15 PM</span>
+                <span class="phone-island"></span>
+                <span class="status-icons">
+                  <svg viewBox="0 0 20 14" fill="none"><rect x="1" y="9" width="2.5" height="4" rx="0.8" fill="currentColor"/><rect x="5" y="6.5" width="2.5" height="6.5" rx="0.8" fill="currentColor"/><rect x="9" y="4" width="2.5" height="9" rx="0.8" fill="currentColor"/><rect x="13" y="1.5" width="2.5" height="11.5" rx="0.8" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 22 12" fill="none"><rect x="1" y="1.5" width="16.5" height="9" rx="2.2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3.5" width="11.5" height="5" rx="1" fill="currentColor"/><rect x="18.8" y="4" width="1.8" height="4" rx="0.8" fill="currentColor"/></svg>
+                </span>
+              </div>
+
+              <!-- Authentic Latina App Top Bar -->
+              <div class="latina-header">
+                <div class="latina-brand">
+                  <span class="latina-logo-box" aria-hidden="true">L</span>
+                  <span class="latina-brand-text">Latina</span>
+                </div>
+                <span class="latina-step-readout" id="phoneStepReadout">Paso 1 de 4</span>
+              </div>
+
+              <!-- Dynamic App Screen Viewport -->
+              <div class="phone-screen" id="phoneScreen">
+                <!-- PASO 1: Store Download Screen -->
+                <div class="screen-panel is-active" data-panel="1">
+                  <div class="store-app-card">
+                    <div class="store-app-icon" aria-hidden="true">L</div>
+                    <div class="store-app-meta">
+                      <p class="app-name">Latina</p>
+                      <p class="app-dev">Latina Televisión · Gratis</p>
+                    </div>
+                  </div>
+                  <p class="screen-copy">Descarga la app oficial de Latina en tu celular antes de las 9:00 PM para tener tu cuenta lista.</p>
+                  <div class="store-actions">
+                    <a href="https://play.google.com/store/search?q=Latina+TV&c=apps" target="_blank" rel="noopener noreferrer" class="store-cta">Google Play</a>
+                    <a href="https://apps.apple.com/pe/search?term=Latina" target="_blank" rel="noopener noreferrer" class="store-cta">App Store</a>
+                  </div>
+                  <button type="button" class="sim-next-btn" data-goto-step="2">Ver paso 2: Iniciar sesión</button>
+                </div>
+
+                <!-- PASO 2: Latina Account Login / Register -->
+                <div class="screen-panel" data-panel="2">
+                  <p class="screen-title">Bienvenido a Mi Latina</p>
+                  <p class="screen-copy">Ingresa a tu cuenta o regístrate en segundos con un correo electrónico vigente.</p>
+                  <div class="latina-form-mock" aria-hidden="true">
+                    <div class="latina-input-mock">
+                      <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 5.5L10 10.5L16.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                      <span>tu.correo@gmail.com</span>
+                    </div>
+                    <div class="latina-input-mock">
+                      <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8.5" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 8.5V6.5C6.8 4.7 8.2 3.5 10 3.5C11.8 3.5 13.2 4.7 13.2 6.5V8.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                      <span>••••••••••••</span>
+                    </div>
+                  </div>
+                  <button type="button" class="sim-primary-btn" data-goto-step="3">Ingresar y ver paso 3</button>
+                </div>
+
+                <!-- PASO 3: Yo Soy En Vivo + Highlighted Participa Tab -->
+                <div class="screen-panel" data-panel="3">
+                  <div class="yosoy-player">
+                    <img src="assets/hero-stage.jpg" alt="Transmisión de Yo Soy en la app Latina" class="yosoy-thumb" width="320" height="180" loading="lazy">
+                    <div class="yosoy-player-overlay">
+                      <span class="yosoy-show-name">YO SOY · 9:00 PM - 10:45 PM</span>
+                    </div>
+                  </div>
+                  <p class="screen-copy">Durante la transmisión del programa, presiona la estrella <strong>Participa</strong> en la barra inferior.</p>
+                  <div class="participa-pointer" aria-hidden="true">
+                    <span>Toca Participa abajo</span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 4V19M12 19L6 13M12 19L18 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- PASO 4: Participa Voting List with Alex Turner -->
+                <div class="screen-panel" data-panel="4">
+                  <div class="vote-search-mock" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <span>Alex Turner</span>
+                  </div>
+
+                  <div class="candidate-card is-selected" id="candidateRow">
+                    <img src="assets/hero-stage.jpg" alt="Jean Pierre imitando a Alex Turner" class="candidate-photo" width="56" height="56" loading="lazy">
+                    <div class="candidate-meta">
+                      <span class="candidate-name">Alex Turner</span>
+                      <span class="candidate-sub">Jean Pierre · Arctic Monkeys</span>
+                    </div>
+                    <span class="candidate-check" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5L8.5 14L15 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </div>
+
+                  <div class="candidate-ghost" aria-hidden="true">
+                    <span class="ghost-dot"></span>
+                    <span class="ghost-lines">Otros participantes de la gala</span>
+                  </div>
+
+                  <button type="button" class="sim-primary-btn" id="simVoteBtn">Enviar voto de prueba</button>
+                  <p class="sim-feedback" id="simFeedback" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <!-- Exact 5-Tab Latina Bottom Navigation Bar -->
+              <div class="phone-bottombar" role="group" aria-label="Barra inferior de la app Latina">
+                <button type="button" class="tab-item" data-tab="home" data-goto-step="1">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5L12 4L20 10.5V19.5H14.5V14.5H9.5V19.5H4V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                  <span>Home</span>
+                </button>
+                <button type="button" class="tab-item" data-tab="envivo" data-goto-step="3">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 7.5C5.5 9.8 5.5 14.2 7.5 16.5M16.5 7.5C18.5 9.8 18.5 14.2 16.5 16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <span>En Vivo</span>
+                </button>
+                <button type="button" class="tab-item" data-tab="ondemand" data-goto-step="3">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M10 9L15 12L10 15V9Z" fill="currentColor"/></svg>
+                  <span>On Demand</span>
+                </button>
+                <button type="button" class="tab-item tab-participa" id="tabParticipa" data-tab="participa">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5L14.6 8.8L20.5 9.6L16.2 13.8L17.2 19.6L12 16.8L6.8 19.6L7.8 13.8L3.5 9.6L9.4 8.8L12 3.5Z" fill="currentColor"/></svg>
+                  <span>Participa</span>
+                </button>
+                <button type="button" class="tab-item" data-tab="milatina" data-goto-step="2">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 19.5C6.5 16.2 9 14.5 12 14.5C15 14.5 17.5 16.2 18.5 19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <span>Mi Latina</span>
+                </button>
+              </div>
+              <div class="phone-home-indicator" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 2: COMUNIDAD (WhatsApp Oficial + Referencias Icónicas de Arctic Monkeys) -->
+    <section class="section-whatsapp dark-stage" id="comunidad" aria-labelledby="communityGroupHeading">
+      <div class="stage-spotlight" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <div class="whatsapp-backdrop" aria-hidden="true">
+        <img
+          src="assets/am-vinyl.jpg"
+          alt=""
+          class="whatsapp-bg-img parallax-img"
+          data-parallax="0.12"
+          width="1408"
+          height="768"
+          loading="lazy"
+        >
+        <div class="whatsapp-bg-scrim"></div>
+      </div>
+
+      <div class="container whatsapp-grid">
+        <div class="whatsapp-copy" data-reveal>
+          <h2 class="section-heading section-heading--light" id="communityGroupHeading">Únete a la comunidad en WhatsApp</h2>
+          <p class="section-desc section-desc--light">
+            Escanea el código QR o entra directo al grupo oficial de fans para recibir recordatorios antes de cada gala de Yo Soy, coordinar votos y compartir presentaciones de nuestro Alex Turner peruano.
+          </p>
+
+          <div class="whatsapp-cta-row">
+            <a
+              href="https://chat.whatsapp.com/IRtBeqn09ki2RyJVYrvhGY"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary magnetic-target"
+            >
+              <span>Entrar al grupo de WhatsApp</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="band-tribute-bar">
+            <img
+              src="assets/am-classic-logo-white.png"
+              alt="Logo clásico de Arctic Monkeys"
+              class="tribute-logo"
+              width="190"
+              height="77"
+              loading="lazy"
+            >
+            <p class="tribute-note">Sheffield a Lima · Tributo en vivo en Yo Soy</p>
+          </div>
+        </div>
+
+        <div class="community-visual-stage" data-reveal data-reveal-delay="110">
+          <img
+            src="assets/am-silhouette-art.png"
+            alt="Arte tipográfico inspirado en Arctic Monkeys y Do I Wanna Know"
+            class="am-silhouette-art"
+            width="280"
+            height="500"
+            loading="lazy"
+          >
+
+          <button type="button" class="qr-plinth tilt-target" id="qrTrigger" aria-label="Ampliar código QR de la comunidad de WhatsApp">
+            <img
+              src="assets/whatsapp-qr.png"
+              alt="Código QR para unirse a la comunidad de fans de Jean Pierre en WhatsApp"
+              class="qr-image"
+              width="200"
+              height="200"
+              loading="lazy"
+            >
+            <span class="qr-caption">Escanea aquí o toca para ampliar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCION 3: COMENTARIOS (Muro compartido sin base de datos) -->
+    <section class="section-comments dark-stage" id="comentarios" aria-labelledby="commentsHeading">
+      <div class="stage-spotlight" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <div class="community-backdrop" aria-hidden="true">
+        <img
+          src="assets/am-guitar-stage.jpg"
+          alt=""
+          class="community-bg-img parallax-img"
+          data-parallax="0.1"
+          width="1408"
+          height="768"
+          loading="lazy"
+        >
+        <div class="community-bg-scrim"></div>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <canvas id="communityWaveCanvas" class="community-wave-canvas"></canvas>
+      </div>
+
+      <div class="container community-inner">
+        <div class="section-intro section-intro--dark" data-reveal>
+          <h2 class="section-heading section-heading--light" id="commentsHeading">Comentarios de los fans</h2>
+          <p class="section-desc section-desc--light">
+            Escribe tu nombre y deja un mensaje bonito de hasta 500 caracteres para Jean Pierre. Se guarda en el muro y queda visible para todos los fans que visiten la web.
+          </p>
+        </div>
+
+        <div class="community-layout">
+          <form class="composer" id="commentForm" data-reveal novalidate>
+            <div class="field-group">
+              <label for="authorName" class="field-label">Tu nombre</label>
+              <input
+                type="text"
+                id="authorName"
+                name="name"
+                class="field-input"
+                maxlength="40"
+                required
+                autocomplete="nickname"
+                placeholder="Ej. Camila desde Lima"
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="commentMessage" class="field-label">Tu comentario de apoyo</label>
+              <textarea
+                id="commentMessage"
+                name="message"
+                class="field-textarea"
+                rows="5"
+                maxlength="500"
+                required
+                placeholder="Cuéntale qué tema de Arctic Monkeys quieres escuchar o déjale tu aliento para la gala..."
+              ></textarea>
+              <div class="char-meter" aria-hidden="true">
+                <div class="char-meter-fill" id="charMeterFill"></div>
+              </div>
+              <div class="field-meta">
+                <span class="field-hint" id="formStatus" role="status" aria-live="polite">Tu comentario quedará guardado para todos.</span>
+                <span class="char-counter" id="charCounter">0 / 500</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit magnetic-target" id="submitBtn">
+              <span>Publicar comentario</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3.5 10L16.5 4L13.5 16.5L9.5 11.5L3.5 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="wall-column" data-reveal data-reveal-delay="120">
+            <div class="wall-toolbar">
+              <p class="wall-count" id="wallCount">Cargando comentarios...</p>
+              <div class="segmented-control" role="tablist" aria-label="Ordenar comentarios">
+                <button type="button" class="segment-option is-active" role="tab" aria-selected="true" data-sort="recent">Recientes</button>
+                <button type="button" class="segment-option" role="tab" aria-selected="false" data-sort="applauded">Más aplaudidos</button>
+              </div>
+            </div>
+
+            <div class="comments-grid" id="commentsFeed" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-slogan">¡Apoyemos juntos a nuestro Alex Turner peruano!</p>
+        <p class="footer-sub">Fansite Oficial de Jean Pierre · Imitador de Alex Turner en Yo Soy</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio" class="footer-link">Volver arriba</a>
+        <a href="https://chat.whatsapp.com/IRtBeqn09ki2RyJVYrvhGY" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp oficial</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Responsive Bottom Navigation Bar (Visible on mobile/tablet <= 768px) -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+    <a href="#inicio" class="mobile-nav-item is-active" data-nav="inicio">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5L12 4L20 10.5V19.5H14.5V14.5H9.5V19.5H4V10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#como-votar" class="mobile-nav-item" data-nav="como-votar">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5L14.6 8.8L20.5 9.6L16.2 13.8L17.2 19.6L12 16.8L6.8 19.6L7.8 13.8L3.5 9.6L9.4 8.8L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Cómo votar</span>
+    </a>
+    <a href="#comunidad" class="mobile-nav-item" data-nav="comunidad">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19C4.4 15.8 6.6 14.2 9 14.2C11.4 14.2 13.6 15.8 14.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.2 14.8C17.2 15 19 16.3 19.8 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>Comunidad</span>
+    </a>
+    <a href="#comentarios" class="mobile-nav-item" data-nav="comentarios">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5.5H19.5V16H10.5L6.5 19.5V16H4.5V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 13.2L11.4 12.6C9.6 11 8.6 10.1 8.6 8.9C8.6 8 9.3 7.3 10.2 7.3C10.8 7.3 11.5 7.6 12 8.2C12.5 7.6 13.2 7.3 13.8 7.3C14.7 7.3 15.4 8 15.4 8.9C15.4 10.1 14.4 11 12.6 12.6L12 13.2Z" fill="currentColor"/></svg>
+      <span>Comentarios</span>
+    </a>
+  </nav>
+
+  <!-- QR Lightbox Modal -->
+  <div class="qr-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="qr-modal-backdrop" data-close-modal></div>
+    <div class="qr-modal-sheet">
+      <h3 class="qr-modal-title" id="qrModalTitle">Escanea para entrar a WhatsApp</h3>
+      <img
+        src="assets/whatsapp-qr.png"
+        alt="Código QR ampliado de la comunidad de fans en WhatsApp"
+        class="qr-modal-image"
+        width="320"
+        height="320"
+      >
+      <div class="qr-modal-actions">
+        <button type="button" class="btn-primary" data-close-modal>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
