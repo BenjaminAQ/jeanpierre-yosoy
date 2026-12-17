@@ -781,6 +781,45 @@
     });
   }
 
+  async function migrateLocalCommentsToServer(serverList) {
+    const localPending = loadLocalComments().filter(
+      (c) => c && typeof c.id === 'string' && c.id.startsWith('local-') && c.name && c.message
+    );
+    if (localPending.length === 0) return serverList;
+
+    const existingKeys = new Set(serverList.map((c) => `${c.name}::${c.message}`));
+    const uploaded = [];
+
+    for (const item of localPending.reverse()) {
+      const key = `${item.name}::${item.message}`;
+      if (existingKeys.has(key)) continue;
+      try {
+        const res = await fetch('/api/comments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: item.name, message: item.message })
+        });
+        if (res.ok) {
+          const created = await res.json();
+          if (created.comment) {
+            uploaded.unshift(created.comment);
+            existingKeys.add(key);
+          }
+        }
+      } catch {
+        // Keep remaining local comments if network fails
+      }
+    }
+
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+
+    return uploaded.length > 0 ? [...uploaded, ...serverList] : serverList;
+  }
+
   async function fetchComments() {
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
       try {
@@ -789,7 +828,7 @@
           const data = await res.json();
           if (Array.isArray(data.comments)) {
             useServerApi = true;
-            comments = data.comments;
+            comments = await migrateLocalCommentsToServer(data.comments);
             renderComments();
             return;
           }
